@@ -1,136 +1,86 @@
-/* ============================
-   SAFE EYE — MOBILE STYLES ONLY
-   Applies to Observation + Signup forms
-   ============================ */
-
-@media (max-width: 480px) {
-
-  .feature-card {
-    width: 100%;
-    padding: 16px;
-    margin-bottom: 12px;
-    transform: scale(1);
-  .form-container,
-  .signup-container,
-  .observation-container {
-    padding: 16px;
-    gap: 14px;
-    width: 90%;
+@media (max-width: 700px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 8px 16px;
   }
 
-  /* Inputs, selects, textareas, buttons */
-  input, select, textarea, button {
-    width: 90%;
-    max-width: 90%;
-    font-size: 16px;
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .nav a {
+    margin-left: 0;
+  }
+
+  .hero {
+    padding: 28px 16px 40px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-buttons a {
+    margin: 0;
+  }
+
+  .features,
+  .showcase {
+    flex-direction: column;
+    padding: 32px 16px;
+  }
+
+  .feature-card,
+  .hero-buttons a,
+  .hero-buttons button {
+    width: 100%;
+    max-width: 420px;
     box-sizing: border-box;
   }
 
-  /* BONUS FIX — Prevent overlapping buttons */
-  button {
-    display: block;
-    width: 90%;
-    margin-top: 8px;
+  .hero h1 {
+    font-size: 34px;
   }
 
-  /* Top bar (logo + language selector) */
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .form-container,
+  .auth-container,
+  .page {
+    width: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .top-bar {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    padding: 12px;
   }
 
-  .lang-select {
-    width: 90%;
+  .lang-select,
+  .form-container input,
+  .form-container select,
+  .form-container textarea,
+  .form-container button {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
-  /* Section titles */
   h2, h3 {
-    font-size: 20px;
-    text-align: center;
+    font-size: 22px;
   }
 
-  /* Labels */
-  label {
-    font-size: 14px;
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  /* Fix for side-by-side fields (e.g., name + surname) */
-  .row,
-  .two-column,
-  .side-by-side {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  /* Textareas */
   textarea {
     min-height: 120px;
-  }
-
-  /* Radio/checkbox groups */
-  .option-group,
-  .radio-group,
-  .checkbox-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  /* Submit button spacing */
-  #btnSubmit,
-  .submit-btn {
-    margin-top: 16px;
-  }
-}
-/* ============================
-   LANDING PAGE — MOBILE FIXES
-   ============================ */
-
-.hero {
-  padding: 20px;
-  text-align: center;
-}
-
-.hero h1,
-.hero h2,
-.hero p {
-  text-align: center;
-  padding: 0 10px;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 90%;
-  margin-top: 20px;
-}
-
-.hero-buttons button,
-.hero-buttons a {
-  width: 90%;
-  text-align: center;
-  padding: 14px;
-  font-size: 18px;
-  box-sizing: border-box;
-}
-
-.header-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.header-buttons a {
-  width: 90%;
-  text-align: center;
-}
-  label {
-    font-size: 14px;
   }
 }

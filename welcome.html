@@ -1,76 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Welcome</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        body { font-family: Arial; margin: 20px; max-width: 600px; }
-        h2 { color: #2a6f37; text-align: center; }
-        .card { border: 1px solid #ccc; border-radius: 8px; padding: 15px; margin-top: 15px; }
-        .row { margin: 5px 0; }
-        .label { font-weight: bold; }
-        button { background: #2a6f37; color: white; padding: 12px; border: none; width: 100%; margin-top: 20px; cursor: pointer; border-radius: 6px; font-size: 16px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBserve welcome</title>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/observe-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/demo.css">
 </head>
 <body>
-
-<h2 id="welcomeTitle">Welcome</h2>
-
-<div class="card">
-    <div class="row"><span class="label">Name:</span> <span id="name"></span></div>
-    <div class="row"><span class="label">Username:</span> <span id="username"></span></div>
-    <div class="row"><span class="label">Badge:</span> <span id="badge"></span></div>
-    <div class="row"><span class="label">Position:</span> <span id="position"></span></div>
-    <div class="row"><span class="label">Weekly Target:</span> <span id="weeklyTarget"></span> observations</div>
-    <div class="row"><span class="label">Direct Superior (N+1):</span> <span id="superior"></span></div>
-    <div class="row"><span class="label">N+1 Number:</span> <span id="superiorPhone"></span></div>
-</div>
-
-<button onclick="startObservation()">Start Observation</button>
-
-<script>
-function getUsers() {
-    return JSON.parse(localStorage.getItem("users") || "[]");
-}
-
-function getQueryParam(name) {
-    const params = new URLSearchParams(window.location.search);
-    return params.get(name);
-}
-
-let currentUser = null;
-
-function loadUser() {
-    const username = getQueryParam("user");
-    if (!username) {
-        alert("No user specified.");
-        return;
-    }
-
-    const users = getUsers();
-    currentUser = users.find(u => u.username === username);
-
-    if (!currentUser) {
-        alert("User not found. Please contact your administrator.");
-        return;
-    }
-
-    document.getElementById("welcomeTitle").textContent = `Welcome, ${currentUser.name}`;
-    document.getElementById("name").textContent = currentUser.name || "";
-    document.getElementById("username").textContent = currentUser.username || "";
-    document.getElementById("badge").textContent = currentUser.badge || "";
-    document.getElementById("position").textContent = currentUser.position || "";
-    document.getElementById("weeklyTarget").textContent = currentUser.weeklyTarget || 0;
-    document.getElementById("superior").textContent = currentUser.superior || "";
-    document.getElementById("superiorPhone").textContent = currentUser.superiorPhone || "";
-}
-
-function startObservation() {
-    window.location.href = "observation-form.html";
-}
-
-loadUser();
-</script>
-
+  <div class="demo-banner" role="note">Demo: data stays in this browser</div>
+  <nav class="app-nav">
+    <a href="index.html">Home</a>
+    <a href="login.html">Switch role</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+  <main class="page">
+    <h2 id="welcomeTitle">Welcome</h2>
+    <div class="profile-card" id="profile">
+      <p><strong>Name:</strong> <span id="name"></span></p>
+      <p><strong>Username:</strong> <span id="username"></span></p>
+      <p><strong>Badge:</strong> <span id="badge"></span></p>
+      <p><strong>Position:</strong> <span id="position"></span></p>
+      <p><strong>Weekly target:</strong> <span id="weeklyTarget"></span> observations</p>
+      <p><strong>Direct superior (N+1):</strong> <span id="superior"></span></p>
+      <p><strong>N+1 number:</strong> <span id="superiorPhone"></span></p>
+    </div>
+    <p id="missing" hidden>No profile was found in this browser. <a href="signup.html">Create an observer profile</a> or ask an admin who uses this same browser to add you.</p>
+    <button type="button" id="btnStart">Start observation</button>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/observe.js"></script>
+  <script>Observe.initWelcome();</script>
 </body>
 </html>

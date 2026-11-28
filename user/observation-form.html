@@ -1,301 +1,67 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Safety Observation Form</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../css/style-energetic.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBserve observation</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../img/observe-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style-energetic.css">
+  <link rel="stylesheet" href="../css/mobile.css">
+  <link rel="stylesheet" href="../css/demo.css">
 </head>
-
 <body>
-
-<!-- TOP BAR -->
-
-<div class="top-bar">
-    <a class="back-btn" href="/OBserve2/">← Back</a>
-    <select id="languageSelect" class="lang-select"></select>
-</div>
-
-<h2 id="title">Safety Observation Form</h2>
-<div class="form-container">
-    
-<label id="lblName">Name</label>
-<input type="text" id="name">
-
-<label id="lblBadge">Badge Number</label>
-<input type="text" id="badge">
-
-<label id="lblSite">Site</label>
-<input type="text" id="site">
-
-<label id="lblArea">Area</label>
-<input type="text" id="area">
-
-<label id="lblType">Observation Type</label>
-<select id="type"></select>
-
-<label id="lblCondition">Unsafe Act / Condition</label>
-<select id="conditionType"></select>
-
-<label id="lblRisk">Risk Level</label>
-<select id="risk"></select>
-
-<label id="lblDescription">Description</label>
-<textarea id="description" rows="4"></textarea>
-
-<label id="lblPhotos">Photos (optional)</label>
-<input type="file" id="photos" multiple>
-
-<label id="lblActions">Immediate Actions Taken</label>
-<textarea id="actions" rows="3"></textarea>
-
-<label id="lblInvestigation">Investigation Required?</label>
-<select id="investigation"></select>
-
-<button id="btnSubmit">Submit Observation</button>
-</div>
-
-    
-<script>
-// TRANSLATION DICTIONARY
-const translations = {
-    en: {
-        title: "Safety Observation Form",
-        name: "Name",
-        badge: "Badge Number",
-        site: "Site",
-        area: "Area",
-        type: "Observation Type",
-        typeOptions: ["Health", "Enviroment", "Safety"],
-        condition: "Unsafe Act / Condition",
-        conditionOptions: [
-            "Unsafe act",
-            "Unsafe condition",
-            "Natural",
-        ],
-        risk: "Risk Level",
-        riskOptions: ["Low", "Medium", "High"],
-        description: "Description",
-        photos: "Photos (optional)",
-        actions: "Immediate Actions Taken",
-        investigation: "Investigation Required?",
-        investigationOptions: ["No", "Yes"],
-        submit: "Submit Observation"
-    },
-
-    fr: {
-    title: "Formulaire d'observation de sécurité",
-    name: "Nom",
-    badge: "Numéro de badge",
-    site: "Site",
-    area: "Zone",
-    type: "Type d'observation",
-    typeOptions: ["Santé", "Environnement", "Sécurité"],
-    condition: "Acte / Condition dangereuse",
-    conditionOptions: [
-        "Acte dangereux",
-        "Condition dangereuse",
-        "Naturel"
-    ],
-    risk: "Niveau de risque",
-    riskOptions: ["Faible", "Moyen", "Élevé"],
-    description: "Description",
-    photos: "Photos (optionnel)",
-    actions: "Actions immédiates prises",
-    investigation: "Enquête requise?",
-    investigationOptions: ["Non", "Oui"],
-    submit: "Soumettre l'observation"
-},
-
-    mg: {
-    title: "Taratasy Fandinihana ny Fiarovana",
-    name: "Anarana",
-    badge: "Laharana Badge",
-    site: "Toerana",
-    area: "Faritra",
-    type: "Karazana Fandinihana",
-    typeOptions: ["Fahasalamana", "Tontolo iainana", "Fiarovana"],
-    condition: "Fihetsika / Toe-javatra mampidi-doza",
-    conditionOptions: [
-        "Fihetsika mampidi-doza",
-        "Toe-javatra mampidi-doza",
-        "Voajanahary"
-    ],
-    risk: "Haavon'ny loza",
-    riskOptions: ["Ambany", "Antonony", "Avo"],
-    description: "Famaritana",
-    photos: "Sary (tsy voatery)",
-    actions: "Fepetra haingana natao",
-    investigation: "Mila fanadihadiana?",
-    investigationOptions: ["Tsia", "Eny"],
-    submit: "Alefa ny tatitra"
-},
-    hi: {
-    title: "सुरक्षा अवलोकन फ़ॉर्म",
-    name: "नाम",
-    badge: "बैज नंबर",
-    site: "साइट",
-    area: "क्षेत्र",
-    type: "अवलोकन प्रकार",
-    typeOptions: ["स्वास्थ्य", "पर्यावरण", "सुरक्षा"],
-    condition: "असुरक्षित कार्य / स्थिति",
-    conditionOptions: [
-        "असुरक्षित कार्य",
-        "असुरक्षित स्थिति",
-        "प्राकृतिक"
-    ],
-    risk: "जोखिम स्तर",
-    riskOptions: ["कम", "मध्यम", "उच्च"],
-    description: "विवरण",
-    photos: "फ़ोटो (वैकल्पिक)",
-    actions: "तत्काल किए गए कार्य",
-    investigation: "क्या जांच आवश्यक है?",
-    investigationOptions: ["नहीं", "हाँ"],
-    submit: "अवलोकन जमा करें"
-},
-    
-    tl: {
-    title: "Form ng Safety Observation",
-    name: "Pangalan",
-    badge: "Badge Number",
-    site: "Site",
-    area: "Lugar",
-    type: "Uri ng Obserbasyon",
-    typeOptions: ["Kalusugan", "Kapaligiran", "Kaligtasan"],
-    condition: "Hindi Ligtas na Gawain / Kondisyon",
-    conditionOptions: [
-        "Hindi ligtas na gawain",
-        "Hindi ligtas na kondisyon",
-        "Natural"
-    ],
-    risk: "Antas ng Panganib",
-    riskOptions: ["Mababa", "Katamtaman", "Mataas"],
-    description: "Paglalarawan",
-    photos: "Mga larawan (opsyonal)",
-    actions: "Agarang aksyon na ginawa",
-    investigation: "Kailangan ba ng imbestigasyon?",
-    investigationOptions: ["Hindi", "Oo"],
-    submit: "Isumite ang obserbasyon"
-}
-};
-
-// LANGUAGE DROPDOWN
-const languageSelect = document.getElementById("languageSelect");
-const languages = { en: "English", fr: "Français", mg: "Malagasy", hi: "हिन्दी",tl: "Tagalog"
-                  };
-
-for (const code in languages) {
-    const opt = document.createElement("option");
-    opt.value = code;
-    opt.textContent = languages[code];
-    languageSelect.appendChild(opt);
-}
-
-let currentLang = "en";
-languageSelect.value = currentLang;
-
-// APPLY TRANSLATION
-function applyTranslation() {
-    const t = translations[currentLang];
-
-    document.getElementById("title").textContent = t.title;
-    document.getElementById("lblName").textContent = t.name;
-    document.getElementById("lblBadge").textContent = t.badge;
-    document.getElementById("lblSite").textContent = t.site;
-    document.getElementById("lblArea").textContent = t.area;
-    document.getElementById("lblType").textContent = t.type;
-    document.getElementById("lblCondition").textContent = t.condition;
-    document.getElementById("lblRisk").textContent = t.risk;
-    document.getElementById("lblDescription").textContent = t.description;
-    document.getElementById("lblPhotos").textContent = t.photos;
-    document.getElementById("lblActions").textContent = t.actions;
-    document.getElementById("lblInvestigation").textContent = t.investigation;
-    document.getElementById("btnSubmit").textContent = t.submit;
-
-    // Populate dropdowns
-    fillSelect("type", t.typeOptions);
-    fillSelect("conditionType", t.conditionOptions);
-    fillSelect("risk", t.riskOptions);
-    fillSelect("investigation", t.investigationOptions);
-}
-
-function fillSelect(id, options) {
-    const select = document.getElementById(id);
-    select.innerHTML = "";
-    options.forEach(o => {
-        const opt = document.createElement("option");
-        opt.value = o;
-        opt.textContent = o;
-        select.appendChild(opt);
-    });
-}
-
-languageSelect.addEventListener("change", () => {
-    currentLang = languageSelect.value;
-    applyTranslation();
-});
-
-applyTranslation();
-
-async function translateToEnglish(text, lang) {
-    if (!text || lang === "en") return text;
-
-    const endpoint = "https://api.cognitive.microsofttranslator.com/";
-    const key = "5LaZtjcxdkhQNoa1g6OeUrYEw1g8Pr6kRScxk9U40uv8G9pVpk25JQQJ99CCACrIdLPXJ3w3AAAbACOGmjxG";
-    const region = "southafricanorth";
-
-    const response = await fetch(endpoint + "/translate?api-version=3.0&to=en", {
-        method: "POST",
-        headers: {
-            "Ocp-Apim-Subscription-Key": key,
-            "Ocp-Apim-Subscription-Region": region,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify([{ Text: text }])
-    });
-
-    const data = await response.json();
-    return data[0].translations[0].text;
-}
-    
-// SAVE OBSERVATION
-document.getElementById("btnSubmit").addEventListener("click", async () => {
-    const obs = JSON.parse(localStorage.getItem("observations") || "[]");
-
-    const original = document.getElementById("description").value;
-
-    // Translate using Azure
-    const translated = await translateToEnglish(original, currentLang);
-
-    obs.push({
-        id: "obs-" + Math.random().toString(36).substr(2,9),
-        date: new Date().toISOString().split("T")[0],
-        name: document.getElementById("name").value,
-        badge: document.getElementById("badge").value,
-        site: document.getElementById("site").value,
-        area: document.getElementById("area").value,
-        type: document.getElementById("type").value,
-        conditionType: document.getElementById("conditionType").value,
-        risk: document.getElementById("risk").value,
-
-        description_original: original,
-        description_translated: translated,
-
-        actions: document.getElementById("actions").value,
-        investigation: document.getElementById("investigation").value,
-        language: currentLang,
-        status: "Not Actioned"
-    });
-
-    localStorage.setItem("observations", JSON.stringify(obs));
-    alert("Observation submitted!");
-
-    // FIXED redirect
-    window.location.href = "/OBserve2/";
-});
-</script>
-
+  <div class="demo-banner" role="note">Demo: data stays in this browser</div>
+  <div class="top-bar">
+    <a class="back-btn" id="backLink" href="../index.html">← Back</a>
+    <select id="languageSelect" class="lang-select" aria-label="Language"></select>
+  </div>
+  <h2 id="title">Safety observation</h2>
+  <p id="translationNote" class="proxy-note"></p>
+  <div class="form-container" id="formPanel">
+    <p id="formError" class="form-error" hidden></p>
+    <label id="lblName" for="name">Name</label>
+    <input type="text" id="name" autocomplete="name">
+    <label id="lblBadge" for="badge">Badge number</label>
+    <input type="text" id="badge">
+    <label id="lblSite" for="site">Site</label>
+    <input type="text" id="site">
+    <label id="lblArea" for="area">Area</label>
+    <input type="text" id="area">
+    <label id="lblType" for="type">Observation type</label>
+    <select id="type"></select>
+    <label id="lblCondition" for="conditionType">Unsafe act / condition</label>
+    <select id="conditionType"></select>
+    <label id="lblCategory" for="category">Category</label>
+    <select id="category"></select>
+    <label id="lblRisk" for="risk">Risk level</label>
+    <select id="risk"></select>
+    <label id="lblDescription" for="description">Description</label>
+    <textarea id="description" rows="4"></textarea>
+    <label id="lblPhotos" for="photos">Photos (optional)</label>
+    <input type="file" id="photos" accept="image/*" multiple>
+    <p id="photoHint" class="hint"></p>
+    <div id="photoPreview" class="photo-row"></div>
+    <label id="lblActions" for="actions">Immediate actions taken</label>
+    <textarea id="actions" rows="3"></textarea>
+    <label id="lblInvestigation" for="investigation">Investigation required?</label>
+    <select id="investigation"></select>
+    <label id="lblGps" for="btnGps">Location</label>
+    <button type="button" id="btnGps" class="btn-secondary">Use my location</button>
+    <p id="gpsStatus" class="hint"></p>
+    <button type="button" id="btnSubmit">Submit observation</button>
+  </div>
+  <div id="thankYou" class="form-container" hidden>
+    <p id="thankYouText"></p>
+    <p id="saveNote"></p>
+    <p><a id="linkWelcome" href="../welcome.html">Back to welcome</a></p>
+    <p><a id="linkDashboard" href="../admin/dashboard.html">Admin dashboard</a></p>
+    <p><a id="linkHome" href="../index.html">Home</a></p>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/observe.js"></script>
+  <script>
+    Observe.initForm({ mode: "save", i18nUrl: "../i18n/form.json" });
+  </script>
 </body>
 </html>

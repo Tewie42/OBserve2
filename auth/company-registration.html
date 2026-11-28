@@ -1,68 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Company Registration</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../css/style-energetic.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBserve company registration</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../img/observe-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style-energetic.css">
+  <link rel="stylesheet" href="../css/mobile.css">
+  <link rel="stylesheet" href="../css/demo.css">
 </head>
-
 <body>
-
-<!-- TOP BAR -->
-<div class="top-bar">
-    <a class="back-btn" href="/OBserve2/">← Back</a>
-    <span>Company Registration</span>
-</div>
-
-<!-- REGISTRATION FORM -->
-<div class="auth-container">
-
-    <h2>Register Your Company</h2>
-
-    <label for="companyName">Company Name</label>
-    <input type="text" id="companyName" placeholder="Enter company name">
-
-    <label for="adminName">Admin Full Name</label>
-    <input type="text" id="adminName" placeholder="Enter admin name">
-
-    <label for="adminEmail">Admin Email</label>
-    <input type="email" id="adminEmail" placeholder="Enter admin email">
-
-    <label for="password">Password</label>
-    <input type="password" id="password" placeholder="Create a password">
-
+  <div class="demo-banner" role="note">Demo: data stays in this browser</div>
+  <div class="top-bar">
+    <a class="back-btn" href="../index.html">← Back</a>
+    <span>Company registration</span>
+  </div>
+  <div class="auth-container">
+    <h2>Register your company</h2>
+    <p>Saved only in this browser. No password is stored.</p>
+    <label for="companyName">Company name</label>
+    <input type="text" id="companyName" autocomplete="organization">
+    <label for="adminName">Admin full name</label>
+    <input type="text" id="adminName" autocomplete="name">
+    <label for="adminEmail">Admin email</label>
+    <input type="email" id="adminEmail" autocomplete="email">
     <label for="country">Country</label>
-    <input type="text" id="country" placeholder="Enter country">
-
-    <button class="btn-primary" id="btnRegisterCompany">Register Company</button>
-
-</div>
-
-<script>
-document.getElementById("btnRegisterCompany").addEventListener("click", () => {
-    const companies = JSON.parse(localStorage.getItem("companies") || "[]");
-
-    const newCompany = {
-        id: "comp-" + Math.random().toString(36).substr(2, 9),
-        companyName: document.getElementById("companyName").value,
-        adminName: document.getElementById("adminName").value,
-        adminEmail: document.getElementById("adminEmail").value,
-        password: document.getElementById("password").value,
-        country: document.getElementById("country").value,
-        users: [] // internal users added later
-    };
-
-    companies.push(newCompany);
-    localStorage.setItem("companies", JSON.stringify(companies));
-
-    alert("Company registered successfully!");
-
-    // Redirect to homepage or admin dashboard
-    window.location.href = "/OBserve2/";
-});
-</script>
-
+    <input type="text" id="country" autocomplete="country-name">
+    <p id="formError" class="form-error" hidden></p>
+    <button type="button" class="btn-primary" id="btnRegisterCompany">Register company</button>
+    <p><a href="../admin.html">Skip to admin</a></p>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/observe.js"></script>
+  <script>Observe.initCompany();</script>
 </body>
 </html>

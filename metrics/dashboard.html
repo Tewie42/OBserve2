@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OBserve sample dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../img/observe-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/metric-dashboard.css">
+  <link rel="stylesheet" href="../css/demo.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">Demo: data stays in this browser</div>
+  <div class="dashboard">
+    <header class="dashboard-header">
+      <div>
+        <h1>Why teams try OBserve</h1>
+        <p id="sampleLabel">Sample data</p>
+      </div>
+      <a href="../index.html" style="color:#ffffff;">Home</a>
+    </header>
+    <main class="dashboard-main">
+      <section class="panel panel-overview">
+        <h2>Overview</h2>
+        <div class="overview-grid">
+          <div class="card metric-card">
+            <span class="metric-label">New observations</span>
+            <span class="metric-value" id="mNew">—</span>
+          </div>
+          <div class="card metric-card">
+            <span class="metric-label">Open actions</span>
+            <span class="metric-value" id="mOpen">—</span>
+          </div>
+          <div class="card metric-card">
+            <span class="metric-label">Incidents reported</span>
+            <span class="metric-value" id="mIncidents">—</span>
+          </div>
+          <div class="card metric-card">
+            <span class="metric-label">Reports this month</span>
+            <span class="metric-value" id="mMonth">—</span>
+          </div>
+        </div>
+      </section>
+      <section class="panel panel-alerts">
+        <h2>Recent alerts</h2>
+        <ul class="alerts-list" id="alertList"></ul>
+      </section>
+      <section class="panel panel-features">
+        <h2>What this demo includes</h2>
+        <div class="features-grid">
+          <div class="card feature-card">
+            <h3>Five languages</h3>
+            <p>Form labels, not a live translator.</p>
+            <p class="feature-meta">English · Français · Malagasy · हिन्दी · Tagalog</p>
+          </div>
+          <div class="card feature-card">
+            <h3>Local dashboard</h3>
+            <p>The working KPIs live on the admin dashboard.</p>
+          </div>
+          <div class="card feature-card">
+            <h3>Sample figures</h3>
+            <p>Every number on this page is labelled sample data.</p>
+          </div>
+          <div class="card feature-card">
+            <h3>No account server</h3>
+            <p>Nothing here is a live safety system.</p>
+          </div>
+        </div>
+      </section>
+      <section class="panel panel-stats">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-label">Translation accuracy</span>
+            <span class="stat-value" id="mAccuracy">—</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Avg response time</span>
+            <span class="stat-value" id="mResponse">—</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Safety compliance</span>
+            <span class="stat-value" id="mCompliance">—</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">User satisfaction</span>
+            <span class="stat-value" id="mSatisfaction">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/observe.js"></script>
+  <script>Observe.initSampleMetrics();</script>
+</body>
+</html>
