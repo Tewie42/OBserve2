@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HazSee login</title>
+  <meta name="application-name" content="HazSee">
+  <meta name="apple-mobile-web-app-title" content="HazSee">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/observe-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style-energetic.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">HazSee demo: data stays in this browser</div>
+  <nav class="app-nav">
+    <a href="index.html">Home</a>
+    <a href="signup.html">Sign up</a>
+    <a href="auth/company-registration.html">Register a company</a>
+  </nav>
+  <main class="auth-container">
+    <h2>Demo sign-in</h2>
+    <p>Pick a role. HazSee does not ask for a password and does not store one.</p>
+    <div class="role-switch">
+      <button type="button" id="btnObserver" class="btn-primary">Continue as observer</button>
+      <button type="button" id="btnAdmin">Continue as admin</button>
+    </div>
+    <h3>Profiles already in this browser</h3>
+    <div class="user-list" id="userList"></div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/observe.js"></script>
+  <script>Observe.initLogin();</script>
+</body>
+</html>

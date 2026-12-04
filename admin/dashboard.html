@@ -1,97 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Admin Dashboard</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HazSee admin dashboard</title>
+  <meta name="application-name" content="HazSee">
+  <meta name="apple-mobile-web-app-title" content="HazSee">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../img/observe-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/demo.css">
 </head>
 <body>
-
-<h2>Admin Dashboard</h2>
-<div class="page-container">
-
-    <h2>Admin Dashboard</h2>
-
-    <div class="grid-3">
-        <div class="card">
-            <h3>All Observations</h3>
-            <p>Review and action reports.</p>
-        </div>
-
-        <div class="card">
-            <h3>Users</h3>
-            <p>Manage user accounts.</p>
-        </div>
-
-        <div class="card">
-            <h3>Sites</h3>
-            <p>Manage site locations.</p>
-        </div>
+  <div class="demo-banner" role="note">HazSee demo: data stays in this browser</div>
+  <nav class="app-nav">
+    <a href="../index.html">Home</a>
+    <a href="../admin.html">Users</a>
+    <a href="../login.html">Switch role</a>
+    <a href="../metrics/dashboard.html">Sample metrics</a>
+  </nav>
+  <main class="admin-dash">
+    <h2>Admin dashboard</h2>
+    <p class="lede">Counts come from observations stored in this browser. High risk matches the value <strong>high</strong> in every language.</p>
+    <p id="dashError" class="form-error" hidden></p>
+    <p id="sampleState" class="sample-flag" hidden></p>
+    <div class="dash-actions">
+      <button type="button" id="btnSample">Load sample data</button>
+      <button type="button" id="btnClearSample">Remove sample data</button>
     </div>
-
-</div>
-<!-- KPI CARDS -->
-<div class="kpi-container">
-    <div class="kpi-card">
-        <div class="kpi-title"><span class="kpi-icon">📊</span>Total Observations (This Week)</div>
+    <div class="kpi-container">
+      <div class="kpi-card">
+        <div class="kpi-title">Total observations this week</div>
         <div class="kpi-value" id="kpiTotal">0</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-title"><span class="kpi-icon">🎯</span>Weekly Target (All Users)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Weekly target (all users)</div>
         <div class="kpi-value" id="kpiTarget">0</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-title"><span class="kpi-icon">📈</span>Progress</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Progress</div>
         <div class="kpi-value" id="kpiProgress">0%</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-title"><span class="kpi-icon">⚠️</span>High Risk</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">High risk</div>
         <div class="kpi-value" id="kpiHighRisk">0</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-title"><span class="kpi-icon">🟢</span>Actioned / 🔴 Un‑actioned</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Actioned / not actioned</div>
         <div class="kpi-value" id="kpiStatus">0 / 0</div>
+      </div>
     </div>
-</div>
-
-<!-- FILTERS -->
-<div class="section-title">Filters</div>
-<div class="filters">
-    <select id="filterUser">
-        <option value="">All Users</option>
-    </select>
-    <select id="filterPosition">
-        <option value="">All Positions</option>
-    </select>
-    <select id="filterCategory">
-        <option value="">All Categories</option>
-    </select>
-    <select id="filterRisk">
-        <option value="">All Risk Levels</option>
-        <option value="Low">Low</option>
-        <option value="Medium">Medium</option>
-        <option value="High">High</option>
-    </select>
-    <select id="filterStatus">
-        <option value="">All Status</option>
-        <option value="Actioned">Actioned</option>
-        <option value="Not Actioned">Not Actioned</option>
-    </select>
-</div>
-
-<!-- VIEW TOGGLE -->
-<div class="section-title">View</div>
-<div class="view-toggle">
-    <button class="active" onclick="switchView('table')">📊 Table View</button>
-    <button onclick="switchView('cards')">🃏 Card View</button>
-</div>
-
-<!-- OBSERVATION TABLE -->
-<div class="section-title">Observations</div>
-<table id="obsTable" class="active">
-    <thead>
-        <tr>
+    <p class="kpi-note">High risk counts French Élevé, Malagasy Avo, Hindi उच्च, Tagalog Mataas, and the code high as the same level.</p>
+    <div class="section-title">Filters</div>
+    <div class="filters">
+      <select id="filterUser" aria-label="Filter by user"><option value="">All users</option></select>
+      <select id="filterPosition" aria-label="Filter by position"><option value="">All positions</option></select>
+      <select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="filterRisk" aria-label="Filter by risk">
+        <option value="">All risk levels</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <select id="filterStatus" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option value="actioned">Actioned</option>
+        <option value="open">Not actioned</option>
+      </select>
+    </div>
+    <div class="section-title">View</div>
+    <div class="view-toggle">
+      <button type="button" id="btnTable" class="active">Table</button>
+      <button type="button" id="btnCards">Cards</button>
+    </div>
+    <div class="section-title">Observations</div>
+    <div class="table-wrap">
+      <table id="obsTable" class="obs-table active">
+        <thead>
+          <tr>
             <th>Date</th>
             <th>User</th>
             <th>Position</th>
@@ -102,388 +89,17 @@
             <th>Status</th>
             <th>Language</th>
             <th>Action</th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
-
-<!-- OBSERVATION CARDS CONTAINER -->
-<div id="obsContainer"></div>
-
-<!-- TOOLBOX TALK SUGGESTIONS -->
-<div class="section-title">Suggested Toolbox Talks</div>
-<div id="talkSuggestions"></div>
-
-<script>
-function getUsers() {
-    return JSON.parse(localStorage.getItem("users") || "[]");
-}
-function getObservations() {
-    return JSON.parse(localStorage.getItem("observations") || "[]");
-}
-function saveObservations(obs) {
-    localStorage.setItem("observations", JSON.stringify(obs));
-}
-const reverseMap = {
-    type: {
-        en: { "Health": "Health", "Environment": "Environment", "Safety": "Safety" },
-        fr: { "Santé": "Health", "Environnement": "Environment", "Sécurité": "Safety" },
-        mg: { "Fahasalamana": "Health", "Tontolo iainana": "Environment", "Fiarovana": "Safety" },
-        hi: { "स्वास्थ्य": "Health", "पर्यावरण": "Environment", "सुरक्षा": "Safety" },
-        tl: { "Kalusugan": "Health", "Kapaligiran": "Environment", "Kaligtasan": "Safety" }
-    },
-
-    condition: {
-        en: { "Unsafe act": "Unsafe act", "Unsafe condition": "Unsafe condition", "Natural": "Natural" },
-        fr: { "Acte dangereux": "Unsafe act", "Condition dangereuse": "Unsafe condition", "Naturel": "Natural" },
-        mg: { "Fihetsika mampidi-doza": "Unsafe act", "Toe-javatra mampidi-doza": "Unsafe condition", "Voajanahary": "Natural" },
-        hi: { "असुरक्षित कार्य": "Unsafe act", "असुरक्षित स्थिति": "Unsafe condition", "प्राकृतिक": "Natural" },
-        tl: { "Hindi ligtas na gawain": "Unsafe act", "Hindi ligtas na kondisyon": "Unsafe condition", "Natural": "Natural" }
-    },
-
-    risk: {
-        en: { "Low": "Low", "Medium": "Medium", "High": "High" },
-        fr: { "Faible": "Low", "Moyen": "Medium", "Élevé": "High" },
-        mg: { "Ambany": "Low", "Antonony": "Medium", "Avo": "High" },
-        hi: { "कम": "Low", "मध्यम": "Medium", "उच्च": "High" },
-        tl: { "Mababa": "Low", "Katamtaman": "Medium", "Mataas": "High" }
-    }
-};
-// Simple "this week" filter: Sunday 00:00 to Saturday 23:59
-function isThisWeek(dateStr) {
-    const d = new Date(dateStr);
-    if (isNaN(d)) return false;
-
-    const now = new Date();
-    const day = now.getDay(); // 0=Sun
-    const diffToSunday = day; // days since Sunday
-    const sunday = new Date(now);
-    sunday.setHours(0,0,0,0);
-    sunday.setDate(now.getDate() - diffToSunday);
-
-    const saturday = new Date(sunday);
-    saturday.setDate(sunday.getDate() + 6);
-    saturday.setHours(23,59,59,999);
-
-    return d >= sunday && d <= saturday;
-}
-
-let allObs = [];
-let filteredObs = [];
-let currentView = "table"; // Track current view
-
-function initFilters() {
-    const users = getUsers();
-    const userSelect = document.getElementById("filterUser");
-    const posSelect = document.getElementById("filterPosition");
-    const catSelect = document.getElementById("filterCategory");
-
-    const userSet = new Set();
-    const posSet = new Set();
-    const catSet = new Set();
-
-    allObs.forEach(o => {
-        if (o.userName) userSet.add(o.userName);
-        if (o.position) posSet.add(o.position);
-        if (o.category) catSet.add(o.category);
-    });
-
-    users.forEach(u => {
-        if (u.name) userSet.add(u.name);
-        if (u.position) posSet.add(u.position);
-    });
-
-    userSet.forEach(u => {
-        const opt = document.createElement("option");
-        opt.value = u;
-        opt.textContent = u;
-        userSelect.appendChild(opt);
-    });
-
-    posSet.forEach(p => {
-        const opt = document.createElement("option");
-        opt.value = p;
-        opt.textContent = p;
-        posSelect.appendChild(opt);
-    });
-
-    catSet.forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c;
-        opt.textContent = c;
-        catSelect.appendChild(opt);
-    });
-
-    ["filterUser","filterPosition","filterCategory","filterRisk","filterStatus"].forEach(id => {
-        document.getElementById(id).addEventListener("change", applyFilters);
-    });
-}
-
-function applyFilters() {
-    const fUser = document.getElementById("filterUser").value;
-    const fPos = document.getElementById("filterPosition").value;
-    const fCat = document.getElementById("filterCategory").value;
-    const fRisk = document.getElementById("filterRisk").value;
-    const fStatus = document.getElementById("filterStatus").value;
-
-    filteredObs = allObs.filter(o => {
-        if (fUser && o.userName !== fUser) return false;
-        if (fPos && o.position !== fPos) return false;
-        if (fCat && o.category !== fCat) return false;
-        if (fRisk && o.risk !== fRisk) return false;
-        if (fStatus && o.status !== fStatus) return false;
-        return true;
-    });
-
-    if (currentView === "table") {
-        renderTable();
-    } else {
-        renderCards();
-    }
-    updateKpis();
-    updateTalkSuggestions();
-}
-
-function switchView(view) {
-    currentView = view;
-
-    // Update button states
-    document.querySelectorAll(".view-toggle button").forEach(btn => btn.classList.remove("active"));
-    event.target.classList.add("active");
-
-    // Toggle visibility
-    const table = document.getElementById("obsTable");
-    const container = document.getElementById("obsContainer");
-
-    if (view === "table") {
-        table.classList.add("active");
-        container.classList.remove("active");
-        renderTable();
-    } else {
-        table.classList.remove("active");
-        container.classList.add("active");
-        renderCards();
-    }
-}
-
-function renderTable() {
-    const tbody = document.querySelector("#obsTable tbody");
-    tbody.innerHTML = "";
-
-    filteredObs.forEach(o => {
-        const tr = document.createElement("tr");
-        tr.className = (o.status === "Actioned" ? "actioned" : "not-actioned");
-
-        tr.innerHTML = `
-            <td>${o.date || ""}</td>
-            <td>${o.userName || o.user || o.name || ""}</td>
-            <td>${o.position || ""}</td>
-            <td>${o.type || ""}</td>
-            <td>${o.condition_translated || o.conditionType || o.condition || ""}</td>
-            <td>${o.category || ""}</td>
-            <td>${o.risk || ""}</td>
-            <td>${o.status || ""}</td>
-            <td>${o.language || ""}</td>
-            <td>
-                ${o.status === "Actioned" ? "" : `<button class="btn-action" onclick="markActioned('${o.id}')">Mark Actioned</button>`}
-            </td>
-        `;
-        tbody.appendChild(tr);
-    });
-}
-
-function renderCards() {
-    const container = document.getElementById("obsContainer");
-    container.innerHTML = "";
-
-    filteredObs.forEach(o => {
-        const card = document.createElement("div");
-        card.className = "obs-block";
-
-        card.innerHTML = `
-    <h3>Observation ID: ${o.id || "N/A"}</h3>
-
-    <p><strong>Date:</strong> ${o.date || "N/A"}</p>
-    <p><strong>Name:</strong> ${o.userName || o.user || o.name || "N/A"}</p>
-    <p><strong>Badge:</strong> ${o.badge || "N/A"}</p>
-    <p><strong>Site:</strong> ${o.site || "N/A"}</p>
-    <p><strong>Area:</strong> ${o.area || "N/A"}</p>
-
-    <p><strong>Type:</strong> ${
-    reverseMap.type[o.language]?.[o.type] || o.type || "N/A"
-}</p>
-
-<p><strong>Condition:</strong> ${
-    reverseMap.condition[o.language]?.[o.conditionType] || o.conditionType || "N/A"
-}</p>
-
-<p><strong>Risk:</strong> ${
-    reverseMap.risk[o.language]?.[o.risk] || o.risk || "N/A"
-}</p>
-
-    <div class="desc-box">
-        <p><strong>Original ${o.language ? `(${o.language})` : ""}:</strong></p>
-        <p>${o.description_original || "N/A"}</p>
-
-        <p><strong>English Translation:</strong></p>
-        <p>${o.description_translated || "N/A"}</p>
+          </tr>
+        </thead>
+        <tbody id="obsBody"></tbody>
+      </table>
     </div>
-
-            <p><strong>Actions Taken:</strong> ${o.actions || "N/A"}</p>
-            <p><strong>Investigation Required:</strong> ${o.investigation || "N/A"}</p>
-            <p><strong>Status:</strong> <span style="color: ${o.status === 'Actioned' ? '#2a6f37' : '#d32f2f'}">${o.status || "N/A"}</span></p>
-            ${o.status !== "Actioned" ? `<button class="btn-action" onclick="markActioned('${o.id}')">Mark Actioned</button>` : ""}
-        `;
-
-        container.appendChild(card);
-    });
-}
-
-function markActioned(id) {
-    const obs = getObservations();
-    const idx = obs.findIndex(o => o.id === id);
-    if (idx >= 0) {
-        obs[idx].status = "Actioned";
-        saveObservations(obs);
-        loadData();
-    }
-}
-
-function updateKpis() {
-    const users = getUsers();
-    const thisWeekObs = filteredObs.filter(o => isThisWeek(o.date));
-
-    const total = thisWeekObs.length;
-    const totalTarget = users.reduce((sum, u) => sum + (parseInt(u.weeklyTarget, 10) || 0), 0);
-
-    const highRisk = thisWeekObs.filter(o => o.risk === "High").length;
-    const actioned = thisWeekObs.filter(o => o.status === "Actioned").length;
-    const notActioned = thisWeekObs.filter(o => o.status !== "Actioned").length;
-
-    const progress = totalTarget > 0 ? Math.round((total / totalTarget) * 100) : 0;
-
-    document.getElementById("kpiTotal").textContent = total;
-    document.getElementById("kpiTarget").textContent = totalTarget;
-    document.getElementById("kpiProgress").textContent = progress + "%";
-    document.getElementById("kpiHighRisk").textContent = highRisk;
-    document.getElementById("kpiStatus").textContent = `${actioned} / ${notActioned}`;
-}
-
-// Simple trend + toolbox talk suggestion engine
-function updateTalkSuggestions() {
-    const container = document.getElementById("talkSuggestions");
-    container.innerHTML = "";
-
-    // Group by category for this week
-    const thisWeek = allObs.filter(o => isThisWeek(o.date));
-    const lastWeek = allObs.filter(o => isLastWeek(o.date));
-
-    const catCountsThis = {};
-    const catCountsLast = {};
-
-    thisWeek.forEach(o => {
-        const c = o.category || "Uncategorized";
-        catCountsThis[c] = (catCountsThis[c] || 0) + 1;
-    });
-    lastWeek.forEach(o => {
-        const c = o.category || "Uncategorized";
-        catCountsLast[c] = (catCountsLast[c] || 0) + 1;
-    });
-
-    const fixedCategories = [
-        "Housekeeping","PPE","Unsafe Acts","Unsafe Conditions",
-        "Equipment / Tools","Working at Heights","Chemical Handling",
-        "Traffic / Vehicles","Manual Handling","Environment","Fire Safety"
-    ];
-
-    const allCats = new Set([
-        ...Object.keys(catCountsThis),
-        ...Object.keys(catCountsLast)
-    ]);
-
-    allCats.forEach(cat => {
-        const thisCount = catCountsThis[cat] || 0;
-        const lastCount = catCountsLast[cat] || 0;
-
-        if (thisCount === 0) return;
-
-        let trend = 0;
-        if (lastCount > 0) {
-            trend = (thisCount - lastCount) / lastCount;
-        } else if (thisCount >= 3) {
-            trend = 1; // strong spike from zero
-        }
-
-        if (trend > 0.3) {
-            const div = document.createElement("div");
-            div.className = "talk-card";
-
-            const isFixed = fixedCategories.includes(cat);
-            const title = isFixed ? `Suggested Toolbox Talk: ${cat}` : `Suggested Safety Discussion: ${cat}`;
-
-            div.innerHTML = `
-                <div class="talk-title">${title}</div>
-                <div class="small">
-                    Observations this week: ${thisCount}${lastCount ? ` (last week: ${lastCount})` : ""}.<br>
-                    Upward trend detected. Consider addressing this topic in your next safety talk.
-                </div>
-            `;
-            container.appendChild(div);
-        }
-    });
-
-    if (!container.innerHTML) {
-        container.innerHTML = `<div class="small">No strong upward trends detected this week.</div>`;
-    }
-}
-
-function isLastWeek(dateStr) {
-    const d = new Date(dateStr);
-    if (isNaN(d)) return false;
-
-    const now = new Date();
-    const day = now.getDay(); // 0=Sun
-    const diffToSunday = day;
-    const thisSunday = new Date(now);
-    thisSunday.setHours(0,0,0,0);
-    thisSunday.setDate(now.getDate() - diffToSunday);
-
-    const lastSunday = new Date(thisSunday);
-    lastSunday.setDate(thisSunday.getDate() - 7);
-
-    const lastSaturday = new Date(lastSunday);
-    lastSaturday.setDate(lastSunday.getDate() + 6);
-    lastSaturday.setHours(23,59,59,999);
-
-    return d >= lastSunday && d <= lastSaturday;
-}
-
-function loadData() {
-    allObs = getObservations();
-
-    // Ensure each observation has an id
-    let changed = false;
-    allObs.forEach(o => {
-        if (!o.id) {
-            o.id = "obs-" + Math.random().toString(36).substr(2,9);
-            changed = true;
-        }
-    });
-    if (changed) saveObservations(allObs);
-
-    filteredObs = allObs.slice();
-    document.getElementById("filterUser").innerHTML = '<option value="">All Users</option>';
-    document.getElementById("filterPosition").innerHTML = '<option value="">All Positions</option>';
-    document.getElementById("filterCategory").innerHTML = '<option value="">All Categories</option>';
-
-    initFilters();
-    renderTable();
-    updateKpis();
-    updateTalkSuggestions();
-}
-
-loadData();
-</script>
-
+    <div id="obsCards" class="obs-cards"></div>
+    <div class="section-title">Suggested toolbox talks</div>
+    <div id="talkSuggestions"></div>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/observe.js"></script>
+  <script>Observe.initDashboard({ i18nUrl: "../i18n/form.json" });</script>
 </body>
 </html>

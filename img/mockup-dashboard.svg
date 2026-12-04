@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Sample dashboard illustration">
+  <rect width="520" height="320" rx="16" fill="#F4F8FD"/>
+  <rect x="16" y="16" width="488" height="40" rx="8" fill="#1A73E8"/>
+  <text x="32" y="42" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">HazSee sample</text>
+  <rect x="16" y="72" width="110" height="64" rx="8" fill="#FFFFFF"/>
+  <rect x="138" y="72" width="110" height="64" rx="8" fill="#FFFFFF"/>
+  <rect x="260" y="72" width="110" height="64" rx="8" fill="#FFFFFF"/>
+  <rect x="382" y="72" width="122" height="64" rx="8" fill="#FFFFFF"/>
+  <text x="28" y="108" fill="#0F4C81" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Labels</text>
+  <text x="150" y="108" fill="#0F4C81" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Risk</text>
+  <text x="272" y="108" fill="#B42318" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">High</text>
+  <text x="394" y="108" fill="#0F4C81" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Talks</text>
+  <rect x="16" y="152" width="300" height="152" rx="8" fill="#FFFFFF"/>
+  <rect x="32" y="248" width="36" height="36" rx="4" fill="#B6D4FE"/>
+  <rect x="76" y="220" width="36" height="64" rx="4" fill="#1A73E8"/>
+  <rect x="120" y="196" width="36" height="88" rx="4" fill="#0F4C81"/>
+  <rect x="164" y="232" width="36" height="52" rx="4" fill="#7EB6F6"/>
+  <rect x="208" y="208" width="36" height="76" rx="4" fill="#4FC3F7"/>
+  <rect x="252" y="184" width="36" height="100" rx="4" fill="#1A73E8"/>
+  <rect x="332" y="152" width="172" height="152" rx="8" fill="#FFFFFF"/>
+  <rect x="348" y="176" width="140" height="28" rx="6" fill="#FDE8E8"/>
+  <rect x="348" y="214" width="140" height="28" rx="6" fill="#FFF6D8"/>
+  <rect x="348" y="252" width="140" height="28" rx="6" fill="#E7F8EE"/>
+</svg>

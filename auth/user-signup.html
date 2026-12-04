@@ -1,89 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>User Signup</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../css/style-energetic.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HazSee sign up</title>
+  <meta name="application-name" content="HazSee">
+  <meta name="apple-mobile-web-app-title" content="HazSee">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../img/observe-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style-energetic.css">
+  <link rel="stylesheet" href="../css/demo.css">
 </head>
 <body>
-
-<h2>User Signup</h2>
-
-<div class="info">
-    <div><strong>Name:</strong> <span id="name"></span></div>
-    <div><strong>Username:</strong> <span id="username"></span></div>
-</div>
-
-<label>Password</label>
-<input type="password" id="password">
-
-<button onclick="register()">Set Password & Continue</button>
-
-<script>
-function getUsers() {
-    return JSON.parse(localStorage.getItem("users") || "[]");
-}
-
-function saveUsers(users) {
-    localStorage.setItem("users", JSON.stringify(users));
-}
-
-function getQueryParam(name) {
-    const params = new URLSearchParams(window.location.search);
-    return params.get(name);
-}
-
-let currentUser = null;
-
-function loadUser() {
-    const username = getQueryParam("user");
-    if (!username) {
-        alert("No user specified.");
-        return;
-    }
-
-    const users = getUsers();
-    currentUser = users.find(u => u.username === username);
-
-    if (!currentUser) {
-        alert("User not found. Please contact your administrator.");
-        return;
-    }
-
-    document.getElementById("name").textContent = currentUser.name || "";
-    document.getElementById("username").textContent = currentUser.username || "";
-}
-
-function register() {
-    if (!currentUser) {
-        alert("User not loaded.");
-        return;
-    }
-
-    const pwd = document.getElementById("password").value;
-    if (!pwd) {
-        alert("Please enter a password.");
-        return;
-    }
-
-    const users = getUsers();
-    const idx = users.findIndex(u => u.username === currentUser.username);
-    if (idx === -1) {
-        alert("User not found in storage.");
-        return;
-    }
-
-    users[idx].password = pwd;      // plain for now; can hash later
-    users[idx].registered = true;
-
-    saveUsers(users);
-
-    window.location.href = `welcome.html?user=${encodeURIComponent(currentUser.username)}`;
-}
-
-loadUser();
-</script>
-
+  <div class="demo-banner" role="note">HazSee demo: data stays in this browser</div>
+  <div class="top-bar">
+    <a class="back-btn" href="../index.html">← Back</a>
+    <span>Sign up</span>
+  </div>
+  <main class="auth-container">
+    <h2>Observer profile</h2>
+    <p>No password. The profile stays in this browser.</p>
+    <p id="formError" class="form-error" hidden></p>
+    <div id="invited" hidden>
+      <p><strong>Name:</strong> <span id="invitedName"></span></p>
+      <p><strong>Username:</strong> <span id="invitedUsername"></span></p>
+      <button type="button" id="btnContinue">Continue</button>
+    </div>
+    <div id="openSignup" class="stack">
+      <label for="name">Name</label>
+      <input id="name" type="text" autocomplete="name">
+      <label for="username">Username</label>
+      <input id="username" type="text" autocomplete="off">
+      <label for="badge">Badge number</label>
+      <input id="badge" type="text">
+      <label for="phone">WhatsApp number</label>
+      <input id="phone" type="text" inputmode="tel" data-sample-phone>
+      <p class="hint" data-sample-phone-hint></p>
+      <label for="position">Position</label>
+      <input id="position" type="text">
+      <label for="weeklyTarget">Weekly target</label>
+      <input id="weeklyTarget" type="number" min="0" value="0">
+      <button type="button" id="btnCreate">Create profile</button>
+    </div>
+    <p><a href="company-registration.html">Register a company instead</a></p>
+    <p><a href="../login.html">Demo role switch</a></p>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/observe.js"></script>
+  <script>Observe.initSignup();</script>
 </body>
 </html>
