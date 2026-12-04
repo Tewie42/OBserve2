@@ -1,4 +1,4 @@
-/* OBserve demo behaviour. Vanilla, no build step, no API keys. */
+/* HazSee demo behaviour. Vanilla, no build step, no API keys. */
 (function () {
   var cfg = window.OBSERVE_CONFIG;
   if (!cfg) return;

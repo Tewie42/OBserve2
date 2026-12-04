@@ -1,8 +1,8 @@
 /* Shared demo settings. No secrets. No build step. */
 window.OBSERVE_CONFIG = {
-  brand: "OBserve",
+  brand: "HazSee",
   tagline: "Safety made simple",
-  demoNotice: "Demo: data stays in this browser",
+  demoNotice: "HazSee demo: data stays in this browser",
   /* Shown as a placeholder only. Never dialled or prefilled. */
   samplePhone: "261340000000",
   samplePhoneLabel: "Sample format only — not a real contact",
